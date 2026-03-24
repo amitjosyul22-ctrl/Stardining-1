@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarDining — Shine Bright</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0d1240;
+    --navy-dark:  #080d2e;
+    --navy-mid:   #111852;
+    --navy-light: #1a2268;
+    --gold:       #f5c518;
+    --gold-dark:  #d4a800;
+    --gold-pale:  #fff3a8;
+    --red:        #b01c1c;
+    --red-bright: #cc2222;
+    --red-light:  #e63030;
+    --white:      #ffffff;
+    --off-white:  #f4f6ff;
+    --muted:      #8a94c8;
+    --border:     rgba(245,197,24,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, rgba(245,197,24,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 8%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 55% 35%, rgba(245,197,24,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 12%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 28%, rgba(245,197,24,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 8% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 25% 75%, rgba(245,197,24,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 68%, rgba(245,197,24,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 88%, rgba(245,197,24,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 82%, rgba(255,255,255,0.35) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  nav, .ticker-bar, section, .dual-signup, .ribbon-divider, footer { position: relative; z-index: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 60px;
+    background: rgba(8,13,46,0.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 14px; }
+  .nav-star { font-size: 26px; line-height: 1; filter: drop-shadow(0 0 6px rgba(245,197,24,0.7)); color: var(--gold); }
+  .nav-wordmark { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: white; }
+  .nav-wordmark .dining { color: var(--gold); }
+  .nav-tagline { font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); display: block; margin-top: 1px; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { display: flex; gap: 12px; }
+  .btn-outline { padding: 9px 22px; border: 1.5px solid rgba(245,197,24,0.4); background: transparent; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--gold); cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(245,197,24,0.08); }
+  .btn-solid { padding: 9px 22px; border: 1.5px solid var(--red); background: var(--red); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: white; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+  .btn-solid:hover { background: var(--red-bright); }
+
+  /* TICKER */
+  .ticker-bar { background: var(--red); padding: 10px 0; overflow: hidden; white-space: nowrap; margin-top: 65px; border-bottom: 2px solid var(--gold-dark); }
+  .ticker-inner { display: inline-flex; animation: ticker 30s linear infinite; }
+  .ticker-inner span { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: white; padding: 0 28px; }
+  .ticker-inner span::after { content: '★'; margin-left: 28px; color: var(--gold); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* HERO */
+  section.hero {
+    min-height: calc(100vh - 65px);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 80px;
+    gap: 80px;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
+    position: relative; overflow: hidden;
+  }
+  section.hero::after { content: ''; position: absolute; bottom: -120px; right: -120px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(176,28,28,0.15) 0%, transparent 70%); pointer-events: none; }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; background: rgba(245,197,24,0.1); border: 1px solid rgba(245,197,24,0.3); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; }
+  .hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(48px, 4.5vw, 70px); line-height: 1.06; font-weight: 900; margin-bottom: 28px; }
+  .hero-h1 .outline-text { -webkit-text-stroke: 2px var(--gold); color: transparent; }
+  .hero-h1 .red-text { color: var(--red-light); font-style: italic; }
+  .hero-sub { font-size: 16px; line-height: 1.75; color: var(--muted); max-width: 420px; margin-bottom: 48px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+  .btn-hero-primary { padding: 15px 36px; background: var(--red); color: white; border: 2px solid var(--red); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; }
+  .btn-hero-primary:hover { background: var(--red-bright); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(176,28,28,0.4); }
+  .btn-hero-secondary { padding: 15px 36px; background: transparent; color: var(--gold); border: 2px solid rgba(245,197,24,0.4); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; }
+  .btn-hero-secondary:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .hero-star-row { display: flex; gap: 4px; margin-bottom: 20px; }
+  .hero-star-row span { color: var(--gold); font-size: 20px; }
+  .hero-stats { display: flex; gap: 48px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--gold); display: block; text-shadow: 0 0 20px rgba(245,197,24,0.3); }
+  .stat-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; display: block; }
+
+  .hero-right { position: relative; z-index: 1; }
+  .hero-badge-glow { position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(245,197,24,0.12) 0%, transparent 70%); pointer-events: none; }
+  .profile-card-wrap { position: relative; }
+  .profile-card-back { position: absolute; top: -12px; left: 12px; right: -12px; bottom: 0; background: rgba(245,197,24,0.04); border: 1px solid rgba(245,197,24,0.1); }
+  .profile-card { background: var(--navy-mid); border: 1px solid rgba(245,197,24,0.25); padding: 32px; position: relative; box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,197,24,0.1); }
+  .card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .card-avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--gold) 0%, var(--red) 100%); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: white; border: 2px solid var(--gold); box-shadow: 0 0 16px rgba(245,197,24,0.3); flex-shrink: 0; }
+  .card-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: white; margin-bottom: 3px; }
+  .card-handle { font-size: 12px; color: var(--muted); }
+  .card-stars { display: flex; gap: 3px; margin-bottom: 24px; }
+  .card-stars span { color: var(--gold); font-size: 14px; }
+  .card-metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; padding: 16px; background: rgba(0,0,0,0.2); border: 1px solid rgba(245,197,24,0.1); }
+  .metric-val { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--gold); display: block; }
+  .metric-key { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 3px; display: block; }
+  .card-match-badge { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: rgba(176,28,28,0.2); border: 1px solid rgba(176,28,28,0.4); }
+  .badge-star { font-size: 16px; color: var(--gold); }
+  .badge-text { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ff9494; }
+  .badge-score { margin-left: auto; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold); }
+
+  /* SECTIONS */
+  section { padding: 110px 80px; }
+  .section-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .eyebrow-star { font-size: 10px; color: var(--red-light); }
+  .section-h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 3vw, 50px); font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+  .section-sub { font-size: 16px; line-height: 1.75; color: var(--muted); max-width: 460px; }
+
+  /* HOW IT WORKS */
+  section.how { background: var(--navy-dark); display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .steps { margin-top: 48px; }
+  .step { display: flex; gap: 24px; padding: 28px 0; border-bottom: 1px solid rgba(245,197,24,0.08); transition: all 0.2s; cursor: default; }
+  .step:last-child { border-bottom: none; }
+  .step:hover { padding-left: 10px; }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300; font-style: italic; color: rgba(245,197,24,0.15); line-height: 1; min-width: 48px; transition: color 0.2s; }
+  .step:hover .step-num { color: rgba(245,197,24,0.35); }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 8px; color: white; }
+  .step-desc { font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .match-ui { background: var(--navy-mid); border: 1px solid rgba(245,197,24,0.2); padding: 28px; box-shadow: 0 32px 80px rgba(0,0,0,0.4); }
+  .match-header { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(245,197,24,0.1); }
+  .match-row { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid rgba(245,197,24,0.08); margin-bottom: 8px; cursor: pointer; transition: all 0.2s; background: rgba(255,255,255,0.02); }
+  .match-row:hover { background: rgba(245,197,24,0.06); border-color: rgba(245,197,24,0.25); }
+  .match-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: white; flex-shrink: 0; border: 1.5px solid rgba(245,197,24,0.3); }
+  .match-name { font-size: 14px; font-weight: 600; color: white; margin-bottom: 2px; }
+  .match-meta { font-size: 11px; color: var(--muted); }
+  .match-score { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--gold); }
+  .match-score-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); text-align: right; display: block; }
+  .match-tag { padding: 3px 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(176,28,28,0.2); border: 1px solid rgba(176,28,28,0.4); color: #ff9494; }
+
+  /* FEATURES */
+  section.features { background: var(--navy); }
+  .features-header { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 64px; }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(245,197,24,0.1); }
+  .feature-card { background: var(--navy); padding: 44px 32px; transition: all 0.25s; cursor: default; border-top: 3px solid transparent; }
+  .feature-card:hover { background: var(--navy-mid); border-top-color: var(--gold); }
+  .feature-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+  .feature-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; margin-bottom: 12px; color: white; }
+  .feature-desc { font-size: 14px; line-height: 1.75; color: var(--muted); }
+
+  /* RIBBON */
+  .ribbon-divider { background: var(--red); padding: 28px 80px; display: flex; align-items: center; justify-content: center; gap: 32px; border-top: 2px solid var(--gold-dark); border-bottom: 2px solid var(--gold-dark); }
+  .ribbon-divider::before, .ribbon-divider::after { content: '★ ★ ★ ★ ★'; font-size: 14px; color: var(--gold); letter-spacing: 8px; }
+  .ribbon-text { font-family: 'Playfair Display', serif; font-size: clamp(18px, 2vw, 26px); font-weight: 700; font-style: italic; color: white; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+
+  /* DUAL SIGNUP */
+  .dual-signup { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(245,197,24,0.1); }
+  .signup-panel { padding: 90px 80px; position: relative; overflow: hidden; }
+  .signup-panel.restaurant { background: var(--navy-dark); }
+  .signup-panel.influencer { background: var(--navy); }
+  .signup-panel::before { content: '★'; position: absolute; font-size: 220px; line-height: 1; font-weight: 700; opacity: 0.03; pointer-events: none; bottom: -40px; right: -20px; }
+  .signup-panel.restaurant::before { color: var(--gold); }
+  .signup-panel.influencer::before { color: var(--red); }
+  .panel-label { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid currentColor; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 28px; }
+  .signup-panel.restaurant .panel-label { color: var(--gold); border-color: rgba(245,197,24,0.4); }
+  .signup-panel.influencer .panel-label { color: #ff9494; border-color: rgba(230,48,48,0.4); }
+  .panel-h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 2.5vw, 40px); font-weight: 900; line-height: 1.1; margin-bottom: 18px; color: white; }
+  .panel-desc { font-size: 15px; line-height: 1.75; color: var(--muted); margin-bottom: 36px; max-width: 360px; }
+  .panel-perks { list-style: none; margin-bottom: 44px; display: flex; flex-direction: column; gap: 12px; }
+  .panel-perks li { font-size: 14px; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.75); }
+  .perk-star { color: var(--gold); font-size: 12px; flex-shrink: 0; }
+  .signup-panel.influencer .perk-star { color: #ff9494; }
+  .btn-panel { display: inline-block; padding: 15px 40px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; border: 2px solid transparent; transition: all 0.25s; }
+  .btn-panel.restaurant-btn { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+  .btn-panel.restaurant-btn:hover { background: var(--gold-pale); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,197,24,0.3); }
+  .btn-panel.influencer-btn { background: var(--red); color: white; border-color: var(--red); }
+  .btn-panel.influencer-btn:hover { background: var(--red-bright); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(176,28,28,0.4); }
+
+  /* TESTIMONIALS */
+  section.testimonials { background: var(--navy-dark); text-align: center; border-top: 1px solid var(--border); }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(245,197,24,0.1); margin-top: 60px; text-align: left; }
+  .testimonial-card { background: var(--navy-dark); padding: 40px 32px; transition: background 0.2s; }
+  .testimonial-card:hover { background: var(--navy-mid); }
+  .t-stars { display: flex; gap: 3px; margin-bottom: 20px; }
+  .t-stars span { color: var(--gold); font-size: 14px; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; line-height: 1.65; color: rgba(255,255,255,0.9); margin-bottom: 28px; }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid rgba(245,197,24,0.1); }
+  .t-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: white; flex-shrink: 0; border: 1.5px solid rgba(245,197,24,0.3); }
+  .t-name { font-size: 14px; font-weight: 600; color: white; display: block; }
+  .t-role { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+  /* FOOTER */
+  footer { background: var(--navy-dark); border-top: 2px solid var(--red); padding: 72px 80px 36px; position: relative; z-index: 1; }
+  .footer-est { text-align: center; margin-bottom: 56px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+  .footer-star-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+  .footer-star-row span { color: var(--gold); font-size: 20px; }
+  .footer-star-main { font-size: 40px !important; filter: drop-shadow(0 0 10px rgba(245,197,24,0.6)); }
+  .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: white; display: block; margin-bottom: 6px; }
+  .footer-brand-name em { color: var(--gold); font-style: normal; }
+  .footer-shine { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-light); display: block; margin-bottom: 20px; }
+  .footer-tagline-text { font-size: 14px; color: var(--muted); max-width: 400px; margin: 0 auto; line-height: 1.7; }
+  .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; margin-bottom: 48px; }
+  .footer-col h4 { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(245,197,24,0.1); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-link { width: 36px; height: 36px; border: 1px solid rgba(245,197,24,0.2); display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; color: var(--muted); text-decoration: none; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(245,197,24,0.08); }
+
+  /* MODALS */
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(8,13,46,0.88); backdrop-filter: blur(8px); align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--navy-mid); border: 1px solid rgba(245,197,24,0.22); width: 90%; max-width: 460px; padding: 48px; position: relative; animation: slideUp 0.3s ease; box-shadow: 0 40px 120px rgba(0,0,0,0.6); }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-close { position: absolute; top: 18px; right: 22px; font-size: 22px; cursor: pointer; color: var(--muted); background: none; border: none; font-family: inherit; transition: color 0.2s; }
+  .modal-close:hover { color: var(--gold); }
+  .modal-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+  .modal-stars span { color: var(--gold); font-size: 14px; }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: white; margin-bottom: 8px; }
+  .modal p { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .form-group input, .form-group select { width: 100%; padding: 11px 14px; border: 1.5px solid rgba(245,197,24,0.15); background: rgba(0,0,0,0.2); font-family: 'DM Sans', sans-serif; font-size: 14px; color: white; outline: none; transition: border-color 0.2s; appearance: none; }
+  .form-group input::placeholder { color: var(--muted); }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--navy-mid); color: white; }
+  .form-submit { width: 100%; padding: 15px; background: var(--red); color: white; border: 2px solid var(--red); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; margin-top: 8px; transition: all 0.2s; }
+  .form-submit:hover { background: var(--red-bright); box-shadow: 0 6px 20px rgba(176,28,28,0.4); }
+  .form-submit.gold-submit { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+  .form-submit.gold-submit:hover { background: var(--gold-pale); box-shadow: 0 6px 20px rgba(245,197,24,0.3); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .animate { opacity: 0; animation: fadeInUp 0.7s ease forwards; }
+  .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.25s; } .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; } .d5 { animation-delay: 0.7s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .tw1 { animation: twinkle 2s ease-in-out infinite; }
+  .tw2 { animation: twinkle 2.8s ease-in-out infinite 0.5s; }
+  .tw3 { animation: twinkle 3.4s ease-in-out infinite 1s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    section.hero { grid-template-columns: 1fr; padding: 60px 24px; gap: 48px; }
+    section.how { grid-template-columns: 1fr; gap: 48px; }
+    .features-header { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .dual-signup { grid-template-columns: 1fr; }
+    .signup-panel { padding: 60px 24px; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .ribbon-divider::before, .ribbon-divider::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-star">★</div>
+    <div>
+      <div class="nav-wordmark">Star<span class="dining">Dining</span></div>
+      <span class="nav-tagline">Shine Bright · Est. 2026</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#join">Join</a></li>
+    <li><a href="#stories">Stories</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-outline" onclick="openModal('login')">Sign In</button>
+    <button class="btn-solid" onclick="openModal('restaurant')">Get Started</button>
+  </div>
+</nav>
+
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span>Restaurant Discovery</span><span>Influencer Partnerships</span><span>Shine Bright</span>
+    <span>Authentic Content</span><span>Local Impact</span><span>5-Star Experiences</span><span>Est. 2026</span>
+    <span>Restaurant Discovery</span><span>Influencer Partnerships</span><span>Shine Bright</span>
+    <span>Authentic Content</span><span>Local Impact</span><span>5-Star Experiences</span><span>Est. 2026</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow animate d1">★ &nbsp;Restaurant × Creator Marketplace</div>
+    <h1 class="hero-h1 animate d2">
+      Where hidden<br>gems <span class="red-text">shine</span><br><span class="outline-text">bright.</span>
+    </h1>
+    <p class="hero-sub animate d3">StarDining connects independent restaurants with food influencers who genuinely love to eat. No agencies. No cold emails. Just great food and five-star stories.</p>
+    <div class="hero-actions animate d4">
+      <button class="btn-hero-primary" onclick="openModal('restaurant')">List Your Restaurant</button>
+      <button class="btn-hero-secondary" onclick="openModal('influencer')">Join as Creator</button>
+    </div>
+    <div class="hero-star-row animate d4">
+      <span class="tw1">★</span><span class="tw2">★</span><span>★</span><span class="tw3">★</span><span class="tw1">★</span>
+    </div>
+    <div class="hero-stats animate d5">
+      <div><span class="stat-num">2,400+</span><span class="stat-label">Restaurants</span></div>
+      <div><span class="stat-num">8,900+</span><span class="stat-label">Creators</span></div>
+      <div><span class="stat-num">94%</span><span class="stat-label">Match Rate</span></div>
+    </div>
+  </div>
+  <div class="hero-right animate d3">
+    <div class="hero-badge-glow"></div>
+    <div class="profile-card-wrap">
+      <div class="profile-card-back"></div>
+      <div class="profile-card">
+        <div class="card-header">
+          <div class="card-avatar">SL</div>
+          <div>
+            <div class="card-name">Sofia Laurent</div>
+            <div class="card-handle">@sofiadines · Food & Travel</div>
+          </div>
+        </div>
+        <div class="card-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          <span style="font-size:11px;color:var(--muted);margin-left:8px;font-family:'DM Sans';">Verified Creator</span></div>
+        <div class="card-metrics">
+          <div><span class="metric-val">124K</span><span class="metric-key">Followers</span></div>
+          <div><span class="metric-val">7.2%</span><span class="metric-key">Engagement</span></div>
+          <div><span class="metric-val">38K</span><span class="metric-key">Avg. Reach</span></div>
+        </div>
+        <div class="card-match-badge">
+          <span class="badge-star">★</span>
+          <span class="badge-text">Top Match · Italian Cuisine</span>
+          <span class="badge-score">98</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div>
+    <div class="section-eyebrow"><span class="eyebrow-star">★</span> The Process</div>
+    <h2 class="section-h2">Simple from first<br>bite to final post.</h2>
+    <p class="section-sub">We handle the matchmaking — you handle the magic.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div><div class="step-title">Create Your Profile</div><div class="step-desc">Restaurants showcase their cuisine, vibe, and story. Influencers highlight their audience, style, and past work.</div></div></div>
+      <div class="step"><div class="step-num">02</div><div><div class="step-title">Get Smart Matches</div><div class="step-desc">Our algorithm pairs restaurants with creators whose audience geography and engagement naturally align.</div></div></div>
+      <div class="step"><div class="step-num">03</div><div><div class="step-title">Agree & Visit</div><div class="step-desc">Negotiate terms in-platform: comp meals, coverage scope, posting timelines — no middlemen needed.</div></div></div>
+      <div class="step"><div class="step-num">04</div><div><div class="step-title">Track Real Results</div><div class="step-desc">Monitor post reach, profile visits, and new reservations — all tied directly to each collaboration.</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="match-ui">
+      <div class="match-header">★ &nbsp; Top Creator Matches for Osteria Viola</div>
+      <div class="match-row">
+        <div class="match-avatar" style="background:linear-gradient(135deg,#c9963a,#b01c1c);">SL</div>
+        <div style="flex:1;"><div class="match-name">Sofia Laurent</div><div class="match-meta">124K · Italian specialist · NYC</div></div>
+        <div style="text-align:right;"><div class="match-score">98</div><div class="match-score-label">Match Score</div></div>
+      </div>
+      <div class="match-row">
+        <div class="match-avatar" style="background:linear-gradient(135deg,#1a5c3a,#1a3a6b);">MK</div>
+        <div style="flex:1;"><div class="match-name">Marco & Kenji</div><div class="match-meta">88K · Pasta & wine · Brooklyn</div></div>
+        <div style="text-align:right;"><div class="match-score">91</div><div class="match-score-label">Match Score</div></div>
+      </div>
+      <div class="match-row">
+        <div class="match-avatar" style="background:linear-gradient(135deg,#5c1a5c,#1a3a8c);">PR</div>
+        <div style="flex:1;"><div class="match-name">Priya Rao Eats</div><div class="match-meta">210K · Fine dining · Manhattan</div></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;"><div class="match-score">87</div><div class="match-tag">Premium</div></div>
+      </div>
+      <div style="margin-top:16px;padding:12px 14px;border:1px dashed rgba(245,197,24,0.15);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:var(--muted);">+24 more matches found</span>
+        <span style="font-size:12px;color:var(--gold);cursor:pointer;font-weight:700;">View All →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="features-header">
+    <div>
+      <div class="section-eyebrow"><span class="eyebrow-star">★</span> Platform Features</div>
+      <h2 class="section-h2">Everything you need.<br>Nothing you don't.</h2>
+    </div>
+    <p class="section-sub" style="margin-top:auto;">Built for independent restaurants and real creators. Fast, intuitive, and laser-focused on results that matter.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card"><span class="feature-icon">⚡</span><div class="feature-title">Smart Matching Engine</div><div class="feature-desc">Cuisine alignment, local audience geography, engagement quality, and collaboration history all power every match score.</div></div>
+    <div class="feature-card"><span class="feature-icon">📋</span><div class="feature-title">In-Platform Deals</div><div class="feature-desc">Draft, negotiate, and finalize partnership agreements without leaving StarDining. Templates built for food collabs.</div></div>
+    <div class="feature-card"><span class="feature-icon">📊</span><div class="feature-title">Real ROI Tracking</div><div class="feature-desc">Connect your reservation system. See the exact table bookings and profile visits each creator post drove.</div></div>
+    <div class="feature-card"><span class="feature-icon">★</span><div class="feature-title">Creator Verification</div><div class="feature-desc">Every influencer is audited for authentic engagement. No bots, no inflated numbers — only real, local audiences.</div></div>
+    <div class="feature-card"><span class="feature-icon">🗓</span><div class="feature-title">Visit Scheduling</div><div class="feature-desc">Integrated calendar for booking creator visits. Quiet nights, private tastings, soft launches — all coordinated here.</div></div>
+    <div class="feature-card"><span class="feature-icon">💬</span><div class="feature-title">Direct Messaging</div><div class="feature-desc">Chat without sharing personal contact info. Every conversation stays organized per active collaboration.</div></div>
+  </div>
+</section>
+
+<div class="ribbon-divider">
+  <div class="ribbon-text">Connecting restaurants with creators who tell their story best</div>
+</div>
+
+<div class="dual-signup" id="join">
+  <div class="signup-panel restaurant">
+    <div class="panel-label">★ &nbsp; For Restaurants</div>
+    <h2 class="panel-h2">Fill more seats with the right story.</h2>
+    <p class="panel-desc">Stop competing with big budgets. Authentic local creators drive the kind of buzz that actually fills tables night after night.</p>
+    <ul class="panel-perks">
+      <li><span class="perk-star">★</span> Free listing — pay only when a collab closes</li>
+      <li><span class="perk-star">★</span> Browse verified food creators by location & niche</li>
+      <li><span class="perk-star">★</span> Control your brand narrative and collab terms</li>
+      <li><span class="perk-star">★</span> Analytics dashboard to track real ROI per post</li>
+    </ul>
+    <button class="btn-panel restaurant-btn" onclick="openModal('restaurant')">List My Restaurant →</button>
+  </div>
+  <div class="signup-panel influencer">
+    <div class="panel-label">★ &nbsp; For Creators</div>
+    <h2 class="panel-h2">Discover restaurants that deserve your lens.</h2>
+    <p class="panel-desc">Find hidden gems before anyone else. Get exclusive access, comp meals, and build lasting restaurant partnerships.</p>
+    <ul class="panel-perks">
+      <li><span class="perk-star">★</span> Inbound invitations from curated restaurants</li>
+      <li><span class="perk-star">★</span> Set your own rates, terms, and content scope</li>
+      <li><span class="perk-star">★</span> Portfolio and engagement metrics auto-updated</li>
+      <li><span class="perk-star">★</span> Exclusive early access to new restaurant openings</li>
+    </ul>
+    <button class="btn-panel influencer-btn" onclick="openModal('influencer')">Join as a Creator →</button>
+  </div>
+</div>
+
+<section class="testimonials" id="stories">
+  <div class="section-eyebrow" style="justify-content:center;"><span class="eyebrow-star">★</span> Real Stories</div>
+  <h2 class="section-h2">They took the first bite.<br>Here's what happened.</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testimonial-text">We went from 40 covers on a Tuesday to a 2-week waiting list — all from one creator dinner hosted through StarDining.</p>
+      <div class="testimonial-author">
+        <div class="t-avatar" style="background:linear-gradient(135deg,#b01c1c,#d4a800);">MR</div>
+        <div><span class="t-name">Marco Rinaldi</span><span class="t-role">Owner, Osteria Viola · Brooklyn, NY</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testimonial-text">I've found 12 incredible restaurants I'd never have known about. Small, soulful, and real — exactly what my audience loves most.</p>
+      <div class="testimonial-author">
+        <div class="t-avatar" style="background:linear-gradient(135deg,#0d5c3a,#0d3a6b);">SL</div>
+        <div><span class="t-name">Sofia Laurent</span><span class="t-role">@sofiadines · 124K followers</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testimonial-text">Before StarDining I had no idea how to reach creators. Now I have a full pipeline and can measure exactly what's working.</p>
+      <div class="testimonial-author">
+        <div class="t-avatar" style="background:linear-gradient(135deg,#5c1a1a,#1a2268);">AN</div>
+        <div><span class="t-name">Amara Nwosu</span><span class="t-role">Chef-Owner, Eko Kitchen · Chicago, IL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-est">
+    <div class="footer-star-row">
+      <span class="tw2">★</span><span class="tw1">★</span><span class="footer-star-main">★</span><span class="tw3">★</span><span class="tw2">★</span>
+    </div>
+    <span class="footer-brand-name">Star<em>Dining</em></span>
+    <span class="footer-shine">✦ &nbsp; Shine Bright &nbsp; ✦ &nbsp; Est. 2026</span>
+    <p class="footer-tagline-text">Where independent restaurants find the creators who tell their story best — and fill their tables.</p>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>Platform</h4><ul><li><a href="#">How It Works</a></li><li><a href="#">Features</a></li><li><a href="#">Pricing</a></li><li><a href="#">Success Stories</a></li></ul></div>
+    <div class="footer-col"><h4>For Restaurants</h4><ul><li><a href="#" onclick="openModal('restaurant');return false;">List Your Restaurant</a></li><li><a href="#">Analytics</a></li><li><a href="#">Deals & Pricing</a></li><li><a href="#">Restaurant Blog</a></li></ul></div>
+    <div class="footer-col"><h4>For Creators</h4><ul><li><a href="#" onclick="openModal('influencer');return false;">Join as Creator</a></li><li><a href="#">Creator Toolkit</a></li><li><a href="#">Rate Calculator</a></li><li><a href="#">Creator Blog</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 StarDining, Inc. All rights reserved. · Privacy · Terms</div>
+    <div class="footer-socials">
+      <a class="social-link" href="#">𝕏</a><a class="social-link" href="#">in</a>
+      <a class="social-link" href="#">▶</a><a class="social-link" href="#">📷</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-restaurant">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('restaurant')">×</button>
+    <div class="modal-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <h2>List your restaurant</h2>
+    <p>Join 2,400+ restaurants connecting with food creators on StarDining.</p>
+    <div class="form-group"><label>Restaurant Name</label><input type="text" placeholder="e.g. Osteria Viola"></div>
+    <div class="form-group"><label>Your Name</label><input type="text" placeholder="Owner or manager name"></div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="you@restaurant.com"></div>
+    <div class="form-group"><label>Cuisine Type</label><select><option>Italian</option><option>Japanese</option><option>Mexican</option><option>American</option><option>Mediterranean</option><option>Other</option></select></div>
+    <div class="form-group"><label>City</label><input type="text" placeholder="e.g. Brooklyn, NY"></div>
+    <button class="form-submit gold-submit" onclick="handleSignup('restaurant')">Create Restaurant Profile →</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-influencer">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('influencer')">×</button>
+    <div class="modal-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <h2>Join as a Creator</h2>
+    <p>Connect with restaurants that deserve your audience's attention.</p>
+    <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+    <div class="form-group"><label>Instagram Handle</label><input type="text" placeholder="@yourhandle"></div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+    <div class="form-group"><label>Follower Count</label><select><option>1K – 10K (Nano)</option><option>10K – 50K (Micro)</option><option>50K – 250K (Mid-tier)</option><option>250K+ (Macro)</option></select></div>
+    <div class="form-group"><label>Primary City</label><input type="text" placeholder="e.g. New York, NY"></div>
+    <button class="form-submit" onclick="handleSignup('influencer')">Create Creator Profile →</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">×</button>
+    <div class="modal-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <h2>Welcome back.</h2>
+    <p>Continue building great food partnerships.</p>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+    <button class="form-submit gold-submit" onclick="handleSignup('login')">Sign In →</button>
+    <p style="text-align:center;margin-top:18px;font-size:13px;color:var(--muted);">Don't have an account? <a href="#" style="color:var(--gold);" onclick="closeModal('login');openModal('restaurant');return false;">Get started →</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-success">
+  <div class="modal" style="text-align:center;">
+    <div style="font-size:56px;margin-bottom:20px;filter:drop-shadow(0 0 16px rgba(245,197,24,0.6));color:var(--gold);">★</div>
+    <h2 style="margin-bottom:12px;">You're on the list!</h2>
+    <div style="display:flex;justify-content:center;gap:4px;margin-bottom:16px;"><span style="color:var(--gold);font-size:18px;">★★★★★</span></div>
+    <p style="margin-bottom:32px;">We'll be in touch within 24 hours to complete your StarDining profile. Shine bright!</p>
+    <button class="form-submit gold-submit" onclick="closeModal('success')">Done ★</button>
+  </div>
+</div>
+
+<script>
+  function openModal(t) { document.getElementById('modal-'+t).classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(t) { document.getElementById('modal-'+t).classList.remove('open'); document.body.style.overflow=''; }
+  function handleSignup(t) { closeModal(t); setTimeout(()=>openModal('success'),200); }
+  document.querySelectorAll('.modal-overlay').forEach(o => {
+    o.addEventListener('click', function(e) { if(e.target===this) closeModal(this.id.replace('modal-','')); });
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, {threshold:0.1});
+  document.querySelectorAll('.feature-card,.testimonial-card,.step,.signup-panel').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(20px)';
+    el.style.transition='opacity 0.6s ease, transform 0.6s ease'; obs.observe(el);
+  });
+</script>
+</body>
+</html>
